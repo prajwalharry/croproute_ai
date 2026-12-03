@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CropRoute AI — Mathematical Formula Reference Sheet (A4)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+    @page {
+      size: A4 portrait;
+      margin: 12mm 15mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #0f172a;
+      background: #f8fafc;
+      line-height: 1.4;
+      font-size: 13px;
+      padding: 20px;
+    }
+
+    .a4-page {
+      max-width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 24px 28px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .a4-page {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+        max-width: 100%;
+        min-height: auto;
+      }
+      .no-print {
+        display: none;
+      }
+    }
+
+    .header-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #16a34a;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .title-group h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #166534;
+      letter-spacing: -0.02em;
+    }
+
+    .title-group p {
+      font-size: 12px;
+      color: #475569;
+      font-weight: 500;
+    }
+
+    .badge-event {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #15803d;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-align: right;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 14px 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .master-box {
+      background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+      color: #ffffff;
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .master-formula-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #86efac;
+      margin: 4px 0;
+    }
+
+    .weights-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .weight-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    .weight-card .pct {
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .weight-card .lbl {
+      font-size: 10px;
+      color: #bbf7d0;
+      margin-top: 2px;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .info-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+
+    .info-card h4 {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 4px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 3px;
+    }
+
+    .formula-line {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: #0369a1;
+      font-weight: 600;
+      background: #f0f9ff;
+      padding: 4px 6px;
+      border-radius: 4px;
+      margin: 4px 0;
+    }
+
+    .crops-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      margin-top: 6px;
+    }
+
+    .crops-table th, .crops-table td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 8px;
+      text-align: left;
+    }
+
+    .crops-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+
+    .crops-table tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .pitch-box {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      padding: 10px 14px;
+      border-radius: 0 6px 6px 0;
+      margin-top: 12px;
+      font-size: 12px;
+      color: #92400e;
+    }
+
+    .pitch-box strong {
+      color: #78350f;
+    }
+
+    .footer-bar {
+      margin-top: 16px;
+      padding-top: 8px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: #94a3b8;
+    }
+
+    .print-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .print-btn:hover {
+      background: #15803d;
+    }
+  </style>
+</head>
+<body>
+
+  <button class="print-btn no-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+
+  <div class="a4-page">
+    <!-- Header -->
+    <div class="header-banner">
+      <div class="title-group">
+        <h1>CropRoute AI — Mathematical Formula Reference</h1>
+        <p>Thermal Routing & Perishability Decay Optimization for Non-Refrigerated Transport</p>
+      </div>
+      <div class="badge-event">
+        CodeRush 24hr Hackathon<br>
+        CropRoute AI • Agri-Thermal Routing
+      </div>
+    </div>
+
+    <!-- Master Formula Box -->
+    <div class="master-box">
+      <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #bbf7d0;">The Master Risk Equation</div>
+      <div class="master-formula-text">
+        Total Risk = 15%(D) + 25%(T) + 35%(Θ) + 15%(Δ) + 10%(S)
+      </div>
+      <div style="font-size: 11px; color: #e2e8f0; margin-top: 2px;">
+        Estimated Quality Index = clamp(100 − Total Risk, 0, 100)%
+      </div>
+
+      <div class="weights-grid">
+        <div class="weight-card">
+          <div class="pct">35%</div>
+          <div class="lbl">Thermal (Θ)</div>
+        </div>
+        <div class="weight-card">
+          <div class="pct">25%</div>
+          <div class="lbl">Delivery Time (T)</div>
+        </div>
+        <div class="weight-card">
+          <div class="pct">15%</div>
+          <div class="lbl">Traffic Delay (Δ)</div>
+        </div>
+        <div class="weight-card">
+          <div class="pct">15%</div>
+          <div class="lbl">Distance (D)</div>
+        </div>
+        <div class="weight-card">
+          <div class="pct">10%</div>
+          <div class="lbl">Crop Sensitivity (S)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Equations Grid -->
+    <div class="grid-2col">
+      <!-- 1. Delivery Time -->
+      <div class="info-card">
+        <h4>1. Effective Delivery Time (T)</h4>
+        <div class="formula-line">Total Time = Base Time + (Delay × Rain Multiplier)</div>
+        <p style="font-size: 11px; color: #475569; margin-top: 3px;">
+          • <strong>Rain Multipliers:</strong> Dry (1.0x) | Light Rain (1.15x) | Heavy Rain (1.40x)<br>
+          • <strong>Hard Constraint:</strong> If Total Time > Max Delivery Limit, route is <strong>INVALID</strong>.
+        </p>
+      </div>
+
+      <!-- 2. Thermal Exposure -->
+      <div class="info-card">
+        <h4>2. Thermal Exposure Degree-Hours (Θ)</h4>
+        <div class="formula-line">Exposure = max(0, Route Temp − Optimal Temp) × Total Time</div>
+        <p style="font-size: 11px; color: #475569; margin-top: 3px;">
+          • Calculates accumulated heat stress degree-hours above optimal threshold.<br>
+          • <em>Example:</em> Tomato (24°C pref) in 31°C air for 3.6h = <strong>25.2 °C·h</strong>.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid-2col">
+      <!-- 3. Min-Max Normalization -->
+      <div class="info-card">
+        <h4>3. Min-Max Feature Scaling (0–100)</h4>
+        <div class="formula-line">Score = [(Value − Min) / (Max − Min)] × 100</div>
+        <p style="font-size: 11px; color: #475569; margin-top: 3px;">
+          • Normalizes kilometers, hours, and degrees to a fair 0–100 scale across all candidate routes.
+        </p>
+      </div>
+
+      <!-- 4. Temperature Scoring -->
+      <div class="info-card">
+        <h4>4. Temperature Composite Score</h4>
+        <div class="formula-line">Temp Score = 50%(Band Score) + 50%(Norm Thermal)</div>
+        <p style="font-size: 11px; color: #475569; margin-top: 3px;">
+          • <strong>Bands:</strong> ≤20°C: 10 | 21–28°C: 35 | 29–34°C: 65 | >34°C: 90
+        </p>
+      </div>
+    </div>
+
+    <!-- Crop Sensitivity Table -->
+    <div style="margin-top: 4px;">
+      <h4 style="font-size: 12px; font-weight: 700; color: #0f172a;">5. Biological Crop Sensitivity Coefficients (S)</h4>
+      <table class="crops-table">
+        <thead>
+          <tr>
+            <th>Crop</th>
+            <th>Perishability Sensitivity</th>
+            <th>Optimal Storage Temp</th>
+            <th>Vulnerability Level</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Leafy Vegetables (Spinach)</strong></td>
+            <td><strong>100 / 100</strong></td>
+            <td>22°C</td>
+            <td>Ultra-High (Spoils rapidly in heat)</td>
+          </tr>
+          <tr>
+            <td><strong>Tomato</strong></td>
+            <td><strong>80 / 100</strong></td>
+            <td>24°C</td>
+            <td>High (Skin softening, moisture loss)</td>
+          </tr>
+          <tr>
+            <td><strong>Banana</strong></td>
+            <td><strong>70 / 100</strong></td>
+            <td>26°C</td>
+            <td>Medium-High (Accelerated ethylene ripening)</td>
+          </tr>
+          <tr>
+            <td><strong>Mango</strong></td>
+            <td><strong>55 / 100</strong></td>
+            <td>28°C</td>
+            <td>Medium (Moderate skin resistance)</td>
+          </tr>
+          <tr>
+            <td><strong>Potato</strong></td>
+            <td><strong>35 / 100</strong></td>
+            <td>20°C</td>
+            <td>Lower / Sturdy (High heat tolerance)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Judge Pitch Box -->
+    <div class="pitch-box">
+      <strong>🎯 15-Second Defense for Judges:</strong><br>
+      <em>"Judges, our formula gives the highest weight (<strong>35%</strong>) to temperature exposure because heat is the #1 physical cause of post-harvest spoilage in non-refrigerated transport. Combined with travel time (25%), traffic delays (15%), distance (15%), and crop sensitivity (10%), our system provides deterministic, explainable routing that protects smallholder farmer profits."</em>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-bar">
+      <span>CropRoute AI • Explainable Logistics Prototype</span>
+      <span>Deterministic Multi-Criteria Optimization Engine</span>
+      <span>Page 1 of 1</span>
+    </div>
+  </div>
+
+</body>
+</html>

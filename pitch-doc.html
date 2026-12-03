@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CropRoute AI — 1-Page Solution Pitch Document</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card-bg: #111827;
+      --border: #1f2937;
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --accent: #38bdf8;
+      --amber: #f59e0b;
+      --text: #f3f4f6;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .top-actions {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text);
+    }
+
+    .btn:hover {
+      background: #1f2937;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary-dark);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Tabs */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    /* Pitch Header */
+    .pitch-header {
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .brand-tagline {
+      font-size: 14px;
+      color: var(--primary);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .author-badge {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-align: right;
+    }
+
+    .author-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .author-sub {
+      font-size: 12px;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .section-card {
+      background: #090e1a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 20px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-text {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    .pipeline-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0;
+      font-size: 13px;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .code-box {
+      background: #060912;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      color: #38bdf8;
+      margin: 10px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      text-align: left;
+    }
+
+    th {
+      background: #1e293b;
+      color: #f8fafc;
+      font-weight: 700;
+    }
+
+    td {
+      color: #cbd5e1;
+    }
+
+    /* Image view */
+    .image-wrapper {
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: #090e1a;
+    }
+
+    .pitch-image {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+        padding: 0;
+      }
+      .top-actions, .tab-bar, .no-print {
+        display: none !important;
+      }
+      .container {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Actions -->
+  <div class="top-actions">
+    <a href="/" class="btn">
+      ← Back to CropRoute AI
+    </a>
+
+    <div style="display: flex; gap: 8px; align-items: center;">
+      <a href="/CropRoute_AI_Full_Source.zip" download class="btn btn-primary">
+        ⬇️ Download Code (.zip)
+      </a>
+      <a href="/pitch-doc.jpg" download class="btn">
+        🖼️ Download Pitch Image
+      </a>
+      <button class="btn" onclick="window.print()">
+        🖨️ Print / Save PDF
+      </button>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- View Mode Tabs -->
+    <div class="tab-bar no-print">
+      <button class="tab-btn active" id="btnTabClean" onclick="switchTab('clean')">
+        📝 Formatted Document (1-Page)
+      </button>
+      <button class="tab-btn" id="btnTabImage" onclick="switchTab('image')">
+        🖼️ Original Handwritten Note
+      </button>
+    </div>
+
+    <!-- TAB 1: Clean Formatted 1-Page Document -->
+    <div id="tabClean">
+      <div class="pitch-header">
+        <div>
+          <h1 class="brand-title">CropRoute AI</h1>
+          <p class="brand-tagline">Deliver fresh, waste less. Earn more, Emit less.</p>
+          <p style="font-size: 13px; color: #94a3b8; margin-top: 4px;">
+            A Kannada voice assistant that routes fresh produce away from heat.
+          </p>
+        </div>
+
+        <div class="author-badge">
+          <div class="author-name">Prajwal Kumbar</div>
+          <div class="author-sub">B.Tech / ECE • GM University, Davanagere</div>
+          <div style="font-size: 11px; color: #4ade80; font-weight: 700; margin-top: 4px;">
+            CodeRush 24hr Hackathon • CropRoute AI
+          </div>
+        </div>
+      </div>
+
+      <!-- Problem & Solution Grid -->
+      <div class="grid-2">
+        <div class="section-card">
+          <h2 class="section-title">⚠️ The Problem</h2>
+          <p class="section-text">
+            Heat during transport spoils fresh produce and farmers pick routes and timings by habit, with no way to compare heat-risk. Most digital tools are English, text-first apps, which excludes many Kannada speaking farmers and small transporters.
+          </p>
+        </div>
+
+        <div class="section-card">
+          <h2 class="section-title">💡 The Solution</h2>
+          <p class="section-text">
+            The farmer speaks a shipment in Kannada or mixed Kanglish. CropRoute AI compares routes and departure times for heat risk and spoilage, then speaks a clear Kannada recommendation with rupees saved.
+          </p>
+        </div>
+      </div>
+
+      <!-- How It Works Flow -->
+      <div class="section-card" style="margin-bottom: 20px;">
+        <h2 class="section-title">⚡ How It Works (Sovereign Indic Pipeline)</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 10px;">
+          <div class="pipeline-step">
+            <span class="step-num">1</span>
+            <span><strong>Farmer Speaks:</strong> Kannada / Kanglish voice input</span>
+          </div>
+          <div class="pipeline-step">
+            <span class="step-num">2</span>
+            <span><strong>Gnani Prisma (STT):</strong> Speech-to-text with crop & town hints</span>
+          </div>
+          <div class="pipeline-step">
+            <span class="step-num">3</span>
+            <span><strong>Shipment Form:</strong> Auto-fills crop, route & weight (kg)</span>
+          </div>
+          <div class="pipeline-step">
+            <span class="step-num">4</span>
+            <span><strong>Risk Engine:</strong> Evaluates heat degree-hours, time, traffic, rain</span>
+          </div>
+          <div class="pipeline-step">
+            <span class="step-num">5</span>
+            <span><strong>Gnani Timbre (TTS):</strong> Natural Kannada voice advice spoken back</span>
+          </div>
+          <div class="pipeline-step">
+            <span class="step-num">6</span>
+            <span><strong>WhatsApp Summary:</strong> 1-click copyable format for drivers</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Risk Engine & Formula Logic -->
+      <div class="grid-2">
+        <div class="section-card">
+          <h2 class="section-title">📐 The Logic Behind the Risk Engine</h2>
+          <div class="code-box">
+            Total Risk = 15%(Distance) + 25%(Time) + 35%(Thermal) + 15%(Traffic) + 10%(Crop)
+          </div>
+          <div class="code-box">
+            Quality Index = 100 − Total Risk
+          </div>
+          <div class="code-box">
+            Thermal = (Route Temp − Optimal Temp) × Hours
+          </div>
+          <p style="font-size: 12px; color: #94a3b8;">
+            <em>Example:</em> Tomato (Optimal 24°C) in 31°C air for 3.6h = <strong>25.2°C·h of heat stress</strong>.
+          </p>
+        </div>
+
+        <div class="section-card">
+          <h2 class="section-title">🌱 Crop Thermal Sensitivity Table</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Crop</th>
+                <th>Sensitivity Index</th>
+                <th>Optimal Temp (°C)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Spinach</td><td>100</td><td>22°C</td></tr>
+              <tr><td>Tomato</td><td>80</td><td>24°C</td></tr>
+              <tr><td>Banana</td><td>75</td><td>26°C</td></tr>
+              <tr><td>Mango</td><td>55</td><td>28°C</td></tr>
+              <tr><td>Potato</td><td>35</td><td>20°C</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Gnani AI Usage & Value Proposition -->
+      <div class="grid-2" style="margin-top: 20px;">
+        <div class="section-card">
+          <h2 class="section-title">🇮🇳 Gnani AI Models Used</h2>
+          <ul style="font-size: 13px; color: #cbd5e1; padding-left: 18px; line-height: 1.6;">
+            <li><strong>Prisma (STT v3.0):</strong> Turns Kannada and mixed Kanglish speech into shipment details, biased with Karnataka crop and town keyterms.</li>
+            <li><strong>Timbre (TTS v2.5):</strong> Speaks recommendations in Kannada, Kanglish, and English with numbers and rupees normalized into spoken words.</li>
+            <li><strong>Security:</strong> API key stays safely inside Netlify serverless functions; browser voice synthesis acts as resilient offline fallback.</li>
+          </ul>
+        </div>
+
+        <div class="section-card">
+          <h2 class="section-title">💼 Customers & Who Pays</h2>
+          <ul style="font-size: 13px; color: #cbd5e1; padding-left: 18px; line-height: 1.6;">
+            <li><strong>Users (Free):</strong> Smallholder farmers and local small vehicle transporters.</li>
+            <li><strong>Who Pays:</strong> FPOs, APMC mandi aggregators, commercial grocers, Government/NGO agri-program grants.</li>
+            <li><strong>Why They Pay:</strong> Every percent of produce saved is money kept in pocket. The app shows exact rupees saved per shipment, proving value before asking anyone to pay.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Next Steps Footer -->
+      <div class="section-card" style="margin-top: 20px; border-left: 4px solid var(--accent);">
+        <h2 class="section-title" style="color: var(--accent);">🚀 Next Steps to Evolve CropRoute AI</h2>
+        <div style="font-size: 13px; color: #cbd5e1; display: flex; flex-wrap: wrap; gap: 16px;">
+          <span>• Live weather &amp; real-time traffic data integration</span>
+          <span>• More crops and additional Indian regional languages</span>
+          <span>• Pilot with farmers around Davangere villages</span>
+          <span>• Calibrating reasoning models with physical IoT crate loggers</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: Original Handwritten Note Scan -->
+    <div id="tabImage" style="display: none;">
+      <div class="image-wrapper">
+        <p style="font-size: 13px; color: #94a3b8; margin-bottom: 12px;">
+          Original handwritten solution pitch note written by Prajwal Kumbar (GM University, Davanagere):
+        </p>
+        <img src="/pitch-doc.jpg" alt="CropRoute AI Handwritten Pitch Document by Prajwal Kumbar" class="pitch-image" />
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function switchTab(mode) {
+      const clean = document.getElementById('tabClean');
+      const img = document.getElementById('tabImage');
+      const btnClean = document.getElementById('btnTabClean');
+      const btnImg = document.getElementById('btnTabImage');
+
+      if (mode === 'image') {
+        clean.style.display = 'none';
+        img.style.display = 'block';
+        btnClean.classList.remove('active');
+        btnImg.classList.add('active');
+      } else {
+        clean.style.display = 'block';
+        img.style.display = 'none';
+        btnClean.classList.add('active');
+        btnImg.classList.remove('active');
+      }
+    }
+  </script>
+</body>
+</html>

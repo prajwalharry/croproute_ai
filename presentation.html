@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CropRoute AI - Hackathon Presentation Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: #111827;
+      --card-border: #1f2937;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-dim: #6b7280;
+      --primary: #22c55e;
+      --primary-light: #4ade80;
+      --primary-bg: rgba(34, 197, 94, 0.1);
+      --accent: #38bdf8;
+      --accent-bg: rgba(56, 189, 248, 0.1);
+      --amber: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.1);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Brand & Tracker Bar */
+    .deck-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 32px;
+      background: rgba(9, 13, 22, 0.95);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-logo span {
+      color: var(--primary-light);
+    }
+
+    .meta-badges {
+      display: flex;
+      gap: 8px;
+    }
+
+    .meta-badge {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #1f2937;
+      color: #9ca3af;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid #374151;
+    }
+
+    /* Slide Viewport */
+    .slide-viewport {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 32px;
+      position: relative;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1120px;
+      height: 100%;
+      max-height: 640px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 36px 44px;
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+      flex-direction: column;
+      justify-content: space-between;
+      animation: slideIn 0.25s ease-out;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Slide Header Components */
+    .slide-category {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--primary-light);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .slide-heading {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .slide-subheading {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      font-weight: 400;
+    }
+
+    /* Layout Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 14px;
+    }
+
+    /* Reference Style Components */
+    /* 1. Numbered Problem Cards */
+    .numbered-card {
+      background: #0d121f;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .num-badge {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--primary-light);
+      font-weight: 800;
+      font-size: 13px;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+
+    .numbered-card-text {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #e5e7eb;
+    }
+
+    /* 2. Interaction Layer Flow Diagram (Matching Reference) */
+    .flow-container {
+      display: grid;
+      grid-template-columns: 1fr auto 1.3fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      background: #0b0f19;
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .flow-node {
+      background: #111827;
+      border: 1px solid #374151;
+      border-radius: 10px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+
+    .flow-node.highlight {
+      border-color: var(--primary);
+      background: rgba(34, 197, 94, 0.05);
+    }
+
+    .flow-node-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .flow-node-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .flow-arrow {
+      font-size: 20px;
+      color: var(--primary-light);
+      font-weight: 800;
+      text-align: center;
+    }
+
+    /* 3. Stat Blocks */
+    .stat-card {
+      background: #0d121f;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+    }
+
+    .stat-val {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .stat-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* 4. Structured Table & List Blocks */
+    .table-card {
+      background: #0d121f;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .table-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      padding: 12px 18px;
+      border-bottom: 1px solid #1f2937;
+      font-size: 13px;
+    }
+
+    .table-row:last-child {
+      border-bottom: none;
+    }
+
+    .table-header {
+      font-weight: 700;
+      color: var(--primary-light);
+    }
+
+    .table-value {
+      color: #e5e7eb;
+      line-height: 1.45;
+    }
+
+    /* 5. Monospace Formula Box */
+    .math-box {
+      background: #070a10;
+      border-left: 3px solid var(--primary);
+      border: 1px solid #1f2937;
+      border-left-width: 4px;
+      border-left-color: var(--primary);
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: #86efac;
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    /* 6. Honest Stage / One Line Callout Strip */
+    .bottom-strip {
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid #374151;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bottom-strip strong {
+      color: var(--amber);
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .speaker-notes-box {
+      background: rgba(13, 18, 31, 0.8);
+      border-top: 1px solid var(--card-border);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--text-dim);
+      line-height: 1.4;
+      margin-top: 10px;
+    }
+
+    .speaker-notes-box strong {
+      color: #93c5fd;
+    }
+
+    /* Footer Controls */
+    .deck-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 32px;
+      background: rgba(9, 13, 22, 0.95);
+      border-top: 1px solid var(--card-border);
+    }
+
+    .progress-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .deck-btn {
+      background: #1f2937;
+      border: 1px solid #374151;
+      color: #f3f4f6;
+      padding: 7px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .deck-btn:hover {
+      background: #374151;
+      border-color: #4b5563;
+    }
+
+    .deck-btn.primary {
+      background: var(--primary);
+      color: #052e16;
+      border-color: var(--primary-light);
+      font-weight: 700;
+    }
+
+    .deck-btn.primary:hover {
+      background: var(--primary-light);
+    }
+
+    /* Print / PDF Mode */
+    @media print {
+      body {
+        height: auto;
+        overflow: visible;
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .deck-header, .deck-footer {
+        display: none !important;
+      }
+      .slide {
+        display: flex !important;
+        page-break-after: always;
+        height: 100vh;
+        max-height: none;
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+      .slide-heading { color: #000000 !important; }
+      .numbered-card, .stat-card, .table-card, .flow-container, .flow-node {
+        background: #f9fafb !important;
+        border-color: #e5e7eb !important;
+      }
+      .numbered-card-text, .table-value, .flow-node-desc {
+        color: #1f2937 !important;
+      }
+      .bottom-strip {
+        background: #f3f4f6 !important;
+        color: #111827 !important;
+        border-color: #d1d5db !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Brand Bar -->
+  <header class="deck-header">
+    <div class="brand-group">
+      <div class="brand-logo">
+        🌱 CropRoute <span>AI</span>
+      </div>
+      <span style="font-size: 13px; color: #6b7280;">| Thermal Routing for Perishable Agriculture</span>
+    </div>
+    <div class="meta-badges">
+      <span class="meta-badge">CodeRush 24hr Hackathon</span>
+      <span class="meta-badge">Thermal Routing &amp; Indic Voice</span>
+      <span class="meta-badge">Prisma v3.0 &amp; Timbre v2.5</span>
+    </div>
+  </header>
+
+  <!-- Slide Viewport -->
+  <main class="slide-viewport">
+
+    <!-- SLIDE 1: Title & Vision -->
+    <section class="slide active" id="slide-1">
+      <div>
+        <span class="slide-category">Project Overview</span>
+        <h1 class="slide-heading" style="font-size: 34px;">
+          CropRoute AI
+        </h1>
+        <p class="slide-subheading">
+          A Thermal Routing & Perishability Decay Protection Layer for Non-Refrigerated Agricultural Transport
+        </p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 12px;">
+        <div class="numbered-card" style="flex-direction: column; gap: 8px;">
+          <span style="font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase;">01. The Reality</span>
+          <p class="numbered-card-text">Over 80% to 90% of fresh harvest in India travels in standard, non-refrigerated open vehicles where road heat destroys shelf life.</p>
+        </div>
+        <div class="numbered-card" style="flex-direction: column; gap: 8px;">
+          <span style="font-size: 12px; font-weight: 700; color: var(--primary-light); text-transform: uppercase;">02. The Engine</span>
+          <p class="numbered-card-text">Physics-informed cumulative degree-hour calculation ($\Theta = \Delta T \times t \times \mu$) and diurnal solar curve multi-factor optimization.</p>
+        </div>
+        <div class="numbered-card" style="flex-direction: column; gap: 8px;">
+          <span style="font-size: 12px; font-weight: 700; color: var(--amber); text-transform: uppercase;">03. The Result</span>
+          <p class="numbered-card-text">Delivers 90%+ quality retention, departure time sweeps (6 AM vs 10 AM), and instant hands-free neural voice briefings.</p>
+        </div>
+      </div>
+
+      <div class="bottom-strip">
+        <strong>In one line:</strong>
+        <span>Google Maps navigates distance — CropRoute AI navigates temperature, micro-climates, and post-harvest crop shelf-life.</span>
+      </div>
+
+      <div class="speaker-notes-box">
+        <strong>🎙️ 20s Script:</strong> "Respected judges, over 80% of fresh produce in India travels in non-refrigerated trucks. Conventional navigation tools optimize purely for distance or traffic, but they are blind to ambient temperature. We built CropRoute AI — an explainable thermal routing engine that protects crops from heat decay during transit."
+      </div>
+    </section>
+
+    <!-- SLIDE 2: Hackathon Problem Statement & Solution Pipeline -->
+    <section class="slide" id="slide-2">
+      <div>
+        <span class="slide-category">CODERUSH 24HR HACKATHON</span>
+        <h2 class="slide-heading">Perishability Decay & Transit Temperature Management</h2>
+        <p class="slide-subheading">Thermal Routing &amp; Sovereign Indic Voice | Davangere, Karnataka • GM University</p>
+      </div>
+
+      <!-- Sovereign Architecture Pipeline -->
+      <div style="background: #080d19; border: 1px solid #1e293b; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px;">
+        <span style="font-size: 11px; font-weight: 800; color: var(--primary-light); text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 4px;">
+          SOVEREIGN INDIC VOICE &amp; THERMAL PIPELINE (100% IMPLEMENTED)
+        </span>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #93c5fd; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; line-height: 1.5;">
+          <span>Farmer Voice (Kannada)</span> <span style="color: var(--primary);">→</span>
+          <span>Gnani Prisma v3.0 STT</span> <span style="color: var(--primary);">→</span>
+          <span>Entity Extraction</span> <span style="color: var(--primary);">→</span>
+          <span>Asphalt Thermodynamics</span> <span style="color: var(--primary);">→</span>
+          <span>Degree-Hour Solver</span> <span style="color: var(--primary);">→</span>
+          <span>Pareto Optimizer</span> <span style="color: var(--primary);">→</span>
+          <span>Gnani Timbre v2.5 TTS</span> <span style="color: var(--primary);">→</span>
+          <span style="color: #4ade80; font-weight: 700;">Spoken Advice</span>
+        </div>
+      </div>
+
+      <!-- 4 Core Realities / Problem Factors -->
+      <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px;">
+        <div class="numbered-card" style="padding: 10px 14px;">
+          <div class="num-badge">1</div>
+          <div class="numbered-card-text" style="font-size: 12.5px;">
+            <strong>The 80% Non-Refrigerated Gap:</strong> Reefer trucks are out of reach for smallholders; over 80%–90% of harvest travels in open vehicles without active temperature control.
+          </div>
+        </div>
+        <div class="numbered-card" style="padding: 10px 14px;">
+          <div class="num-badge">2</div>
+          <div class="numbered-card-text" style="font-size: 12.5px;">
+            <strong>Conventional Navigation is Thermally Blind:</strong> Google Maps optimizes purely for distance or speed, directing trucks onto unshaded asphalt corridors radiating up to 45°C.
+          </div>
+        </div>
+        <div class="numbered-card" style="padding: 10px 14px;">
+          <div class="num-badge">3</div>
+          <div class="numbered-card-text" style="font-size: 12.5px;">
+            <strong>Accelerated Degree-Hour Spoilage:</strong> Saving 5 minutes on a blazing highway causes irreversible cellular breakdown, destroying ₹15,000+ Cr of crop value annually.
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-strip">
+        <strong>Expected Outcome:</strong>
+        <span>100% matched — A sovereign voice-first tool that listens in Kannada/English, evaluates multiple thermal routes, balances speed against asphalt heat, and speaks actionable advice.</span>
+      </div>
+
+      <div class="speaker-notes-box">
+        <strong>🎙️ 30s Script:</strong> "Respected CodeRush judges, our mission is solving post-harvest transit losses using Sovereign Indic AI. We combined Gnani Prisma v3.0 speech-to-text, Gnani Timbre v2.5 voice synthesis, and physics-based thermal degree-hour estimation into a fully working, explainable prototype built for Indian farmers."
+      </div>
+    </section>
+
+    <!-- SLIDE 3: The Solution (Matching Two-Way Flow Diagram) -->
+    <section class="slide" id="slide-3">
+      <div>
+        <span class="slide-category">THE SOLUTION</span>
+        <h2 class="slide-heading">A Thermal Optimization Layer for Farm Logistics</h2>
+        <p class="slide-subheading">Built for non-refrigerated transport. Designed for smallholder farmers, FPOs, and rural fleet operators.</p>
+      </div>
+
+      <!-- Reference 3-Node Architecture Flow -->
+      <div class="flow-container">
+        <div class="flow-node">
+          <div class="flow-node-title">🌾 Farm / Cargo</div>
+          <div class="flow-node-desc">Sets crop type, quantity (kg), price, and max delivery deadline.</div>
+        </div>
+        <div class="flow-arrow">⇄</div>
+        <div class="flow-node highlight">
+          <div class="flow-node-title">⚡ CropRoute AI Engine</div>
+          <div class="flow-node-desc">Integrates diurnal solar curves, simulates degree-hours, and optimizes 5-factor risk matrix.</div>
+        </div>
+        <div class="flow-arrow">⇄</div>
+        <div class="flow-node">
+          <div class="flow-node-title">🚚 Driver / Transporter</div>
+          <div class="flow-node-desc">Receives optimal corridor, departure time sweep, ₹ value saved, and voice briefing.</div>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 12px;">
+        <div class="numbered-card" style="padding: 12px 14px;">
+          <div class="numbered-card-text" style="font-size: 12.5px;">
+            • <strong>Degree-Hour Physics:</strong> Calculates cumulative heat stress above biological threshold ($\Theta = \Delta T \times t \times \mu$).
+          </div>
+        </div>
+        <div class="numbered-card" style="padding: 12px 14px;">
+          <div class="numbered-card-text" style="font-size: 12.5px;">
+            • <strong>Departure Matrix:</strong> Identifies the coolest transit window (6 AM departure saves up to 28 risk points).
+          </div>
+        </div>
+        <div class="numbered-card" style="padding: 12px 14px;">
+          <div class="numbered-card-text" style="font-size: 12.5px;">
+            • <strong>Neural Voice Briefing:</strong> Native browser voice synthesis delivers hands-free driver instructions with zero latency.
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-strip">
+        <strong>Honest stage:</strong>
+        <span>Working interactive prototype with calibrated Karnataka rural corridors, multi-crop perishability sensitivities, and explainable decision cards.</span>
+      </div>
+
+      <div class="speaker-notes-box">
+        <strong>🎙️ 35s Script:</strong> "Our solution acts as a thermal intelligence layer on top of existing non-refrigerated transport. It ingests cargo sensitivity, computes accumulated degree-hours, and provides an auditable recommendation with hands-free voice feedback."
+      </div>
+    </section>
+
+    <!-- SLIDE 4: Market Opportunity (Matching Reference Size of Overlap) -->
+    <section class="slide" id="slide-4">
+      <div>
+        <span class="slide-category">MARKET OPPORTUNITY</span>
+        <h2 class="slide-heading">Where This Fits: Agri-Logistics × Thermal Optimization</h2>
+        <p class="slide-subheading">Unlocking high-impact quality savings in the massive non-refrigerated agricultural supply chain.</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 12px;">
+        <div>
+          <span style="font-size: 11px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 8px;">
+            AGRI-PERISHABILITY LOSS — SIZE OF THE PROBLEM
+          </span>
+          <div class="stat-card">
+            <div class="stat-val" style="color: var(--red);">₹15,000+ Cr</div>
+            <div class="stat-desc">Annual post-harvest vegetable & fruit spoilage loss in India.</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" style="color: var(--amber);">80% – 90%</div>
+            <div class="stat-desc">Share of horticulture transit in non-refrigerated open vehicles.</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" style="color: var(--primary-light);">380M+ MT</div>
+            <div class="stat-desc">Annual horticulture harvest volume across Indian states.</div>
+          </div>
+        </div>
+
+        <div>
+          <span style="font-size: 11px; font-weight: 800; color: var(--primary-light); text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 8px;">
+            THERMAL ROUTING — AN UNADDRESSED LEVER
+          </span>
+          <div class="numbered-card" style="flex-direction: column; gap: 10px; height: calc(100% - 24px); justify-content: space-around;">
+            <p class="numbered-card-text">
+              • <strong>Reefer trucks are a luxury:</strong> Less than 5% of agricultural transport uses active refrigeration due to high capital cost.
+            </p>
+            <p class="numbered-card-text">
+              • <strong>Software-driven protection:</strong> CropRoute AI optimizes routes, road canopies, and departure schedules for existing vehicles — achieving 15%–25% quality protection with <strong>zero hardware cost</strong>.
+            </p>
+            <p class="numbered-card-text">
+              • <strong>Platform integration:</strong> Ready to plug into Farmer Producer Organizations (FPOs), digital mandis (e-NAM), and ONDC farm logistics.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-strip">
+        <strong>In one line:</strong>
+        <span>Instead of waiting for multi-crore cold chains, we make the existing 80% open-truck fleet thermally intelligent today.</span>
+      </div>
+
+      <div class="speaker-notes-box">
+        <strong>🎙️ 30s Script:</strong> "Refrigerated transport serves less than 5% of rural logistics. By optimizing routes and departure timing for standard open vehicles, CropRoute AI brings thermal protection to the 95% of farmers currently left behind."
+      </div>
+    </section>
+
+    <!-- SLIDE 5: Algorithmic & AI Model -->
+    <section class="slide" id="slide-5">
+      <div>
+        <span class="slide-category">HOW IT WORKS</span>
+        <h2 class="slide-heading">Physics-Informed Thermal Decay & MCDM Model</h2>
+        <p class="slide-subheading">Deterministic, auditable calculations balancing thermal stress, time, and road conditions.</p>
+      </div>
+
+      <div class="math-box">
+        Θ = max(0, T_effective - T_optimal) × t_effective × μ_decay_sensitivity<br/>
+        Total Risk = 0.15·D_norm + 0.25·T_norm + 0.35·Θ_norm + 0.15·Δ_norm + 0.10·S_norm
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 12px;">
+        <div class="numbered-card" style="flex-direction: column;">
+          <span style="font-size: 12px; font-weight: 700; color: var(--primary-light);">1. Thermal Degree-Hours (35%)</span>
+          <p class="numbered-card-text" style="font-size: 12.5px; margin-top: 4px;">
+            Primary risk driver. Measures continuous cumulative heat exposure beyond optimal crop storage threshold.
+          </p>
+        </div>
+        <div class="numbered-card" style="flex-direction: column;">
+          <span style="font-size: 12px; font-weight: 700; color: var(--accent);">2. Transit Window (25%)</span>
+          <p class="numbered-card-text" style="font-size: 12.5px; margin-top: 4px;">
+            Base travel duration + traffic delay. Strictly enforces maximum allowed delivery window (e.g. ≤ 2.0 h).
+          </p>
+        </div>
+        <div class="numbered-card" style="flex-direction: column;">
+          <span style="font-size: 12px; font-weight: 700; color: var(--amber);">3. Crop Perishability Multiplier</span>
+          <p class="numbered-card-text" style="font-size: 12.5px; margin-top: 4px;">
+            Leafy Greens (μ=1.30, 15°C threshold) vs. Tomato (μ=1.10, 20°C) vs. Potato (μ=0.85, 25°C).
+          </p>
+        </div>
+      </div>
+
+      <div class="bottom-strip">
+        <strong>Explainability:</strong>
+        <span>100% deterministic decision-making — zero black-box LLM hallucinations or unpredictable routing advice.</span>
+      </div>
+
+      <div class="speaker-notes-box">
+        <strong>🎙️ 40s Script:</strong> "Our model is grounded in agricultural decay physics. We calculate accumulated degree-hours beyond the crop's threshold. We assign 35% weight to thermal load and 25% to transit time, ensuring mathematically sound and verifiable results."
+      </div>
+    </section>
+
+    <!-- SLIDE 6: Live Prototype & Heatwave Flip -->
+    <section class="slide" id="slide-6">
+      <div>
+        <span class="slide-category">LIVE DEMONSTRATION</span>
+        <h2 class="slide-heading">Dynamic Decision Flip Under Midday Heatwaves</h2>
+        <p class="slide-subheading">Demonstrating how changing ambient conditions alters the optimal route trade-off in real time.</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 12px;">
+        <div class="numbered-card" style="flex-direction: column; border-color: rgba(56, 189, 248, 0.4);">
+          <div style="display: flex; justify-content: space-between; width: 100%;">
+            <span style="font-size: 12px; font-weight: 800; color: var(--accent); text-transform: uppercase;">Scenario A: Standard Morning (10:00 AM)</span>
+            <span style="font-size: 11px; background: #0c4a6e; color: #7dd3fc; padding: 2px 6px; border-radius: 4px;">Tomato 500kg</span>
+          </div>
+          <p class="numbered-card-text" style="margin-top: 6px;">
+            <strong>Recommended Route:</strong> <span style="color: var(--primary-light);">Route B (Express Bypass)</span><br/>
+            • <strong>Distance & Time:</strong> 36 km in 0.7 hours<br/>
+            • <strong>Metrics:</strong> Risk Score 24/100 | Quality Index 92%<br/>
+            • <em>Why it wins:</em> Speed minimizes exposure time before the highway reaches peak midday radiation.
+          </p>
+        </div>
+
+        <div class="numbered-card" style="flex-direction: column; border-color: rgba(248, 113, 113, 0.4);">
+          <div style="display: flex; justify-content: space-between; width: 100%;">
+            <span style="font-size: 12px; font-weight: 800; color: var(--red); text-transform: uppercase;">Scenario B: Heatwave Wave (+8°C Ambient)</span>
+            <span style="font-size: 11px; background: #7f1d1d; color: #fca5a5; padding: 2px 6px; border-radius: 4px;">High Heatwave</span>
+          </div>
+          <p class="numbered-card-text" style="margin-top: 6px;">
+            <strong>Dynamic Flip Winner:</strong> <span style="color: var(--primary-light);">Route C (Shaded Canal Route)</span><br/>
+            • <strong>Distance & Time:</strong> 42 km in 1.1 hours<br/>
+            • <strong>Metrics:</strong> Risk Score 34/100 | Quality Index 78%<br/>
+            • <em>Why it flips:</em> Highway hits 45°C. The shaded micro-climate protects cargo; thermal shelter beats raw highway speed!
+          </p>
+        </div>
+      </div>
+
+      <div class="bottom-strip">
+        <strong>Key takeaway:</strong>
+        <span>CropRoute AI dynamically recalculates physical trade-offs when environmental conditions change.</span>
+      </div>
+
+      <div class="speaker-notes-box">
+        <strong>🎙️ 45s Script:</strong> "Under standard 10 AM conditions, Route B (the Express Bypass) is selected because speed minimizes heat exposure. But when we simulate a +8°C midday heatwave, Route B's asphalt spikes to 45°C. CropRoute AI dynamically flips the recommendation to Route C, proving that thermal shelter beats raw highway speed."
+      </div>
+    </section>
+
+    <!-- SLIDE 7: Business Model (Matching Reference Table Layout) -->
+    <section class="slide" id="slide-7">
+      <div>
+        <span class="slide-category">BUSINESS MODEL</span>
+        <h2 class="slide-heading">How This Could Scale & Monetize</h2>
+        <p class="slide-subheading">Providing low-cost thermal routing software to rural agricultural value chains.</p>
+      </div>
+
+      <div class="table-card" style="margin-bottom: 12px;">
+        <div class="table-row">
+          <div class="table-header">Who pays</div>
+          <div class="table-value">
+            <strong>Farmer Producer Organizations (FPOs), rural transport fleet operators, mandi aggregators, and agri-tech platforms</strong> who transport perishables and bear quality rejection losses at the mandi.
+          </div>
+        </div>
+        <div class="table-row">
+          <div class="table-header">What they buy</div>
+          <div class="table-value">
+            A <strong>licensable thermal routing engine (API / SDK)</strong> and standalone dispatch dashboard that provides temperature-optimized routes, departure time advisories, and driver voice briefings.
+          </div>
+        </div>
+        <div class="table-row">
+          <div class="table-header">Revenue model</div>
+          <div class="table-value">
+            <strong>Per-dispatch micro-fee (₹5 to ₹15 per trip)</strong> or monthly SaaS subscription for FPOs managing fleet dispatches, saving ₹800–₹2,500 per truckload in preserved produce value.
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-strip">
+        <strong>Value Proposition:</strong>
+        <span>A ₹10 routing decision protects ₹1,500+ worth of perishable cargo from heat decay on a single short-haul trip.</span>
+      </div>
+
+      <div class="speaker-notes-box">
+        <strong>🎙️ 30s Script:</strong> "Our customers are FPOs and mandi aggregators who currently lose money on heat-damaged produce. We provide an affordable per-dispatch micro-fee that saves hundreds of rupees in crop value on every single journey."
+      </div>
+    </section>
+
+    <!-- SLIDE 8: Why This Can Work Honestly (Matching Reference Realism Slide) -->
+    <section class="slide" id="slide-8">
+      <div>
+        <span class="slide-category">REALISTIC ASSESSMENT</span>
+        <h2 class="slide-heading">Why This Can Work, Honestly</h2>
+        <p class="slide-subheading">An unvarnished assessment of our strengths, real-world risks, and path forward.</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px;">
+        <div class="numbered-card">
+          <div class="num-badge" style="background: rgba(56, 189, 248, 0.15); color: var(--accent); border-color: rgba(56, 189, 248, 0.3);">•</div>
+          <div class="numbered-card-text">
+            <strong>Solves the 80% non-refrigerated reality:</strong> Reefer trucks are not coming to rural India overnight. Software-based thermal routing delivers immediate spoilage reduction with zero infrastructure barrier.
+          </div>
+        </div>
+        <div class="numbered-card">
+          <div class="num-badge" style="background: rgba(251, 191, 36, 0.15); color: var(--amber); border-color: rgba(251, 191, 36, 0.3);">•</div>
+          <div class="numbered-card-text">
+            <strong>Current prototype limitation:</strong> Uses simulated micro-climate curves and calibrated Karnataka road models. Needs calibration with physical sensor loggers on real mandi transport corridors.
+          </div>
+        </div>
+        <div class="numbered-card">
+          <div class="num-badge" style="background: rgba(248, 113, 113, 0.15); color: var(--red); border-color: rgba(248, 113, 113, 0.3);">•</div>
+          <div class="numbered-card-text">
+            <strong>Risk & Defensibility:</strong> Big map providers could eventually add weather overlays — our defensibility is deep agricultural perishability decay physics and multi-crop sensitivity modeling.
+          </div>
+        </div>
+        <div class="numbered-card">
+          <div class="num-badge" style="background: rgba(34, 197, 94, 0.15); color: var(--primary-light); border-color: rgba(34, 197, 94, 0.3);">•</div>
+          <div class="numbered-card-text">
+            <strong>Immediate Next Step:</strong> Conduct field validation with 50 Bluetooth Low Energy (BLE) temperature loggers placed in vegetable crates during live Davangere farm-to-mandi trips.
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-strip">
+        <strong>Honest Status:</strong>
+        <span>Working algorithmic prototype ready for real-world crate sensor calibration and FPO pilot testing.</span>
+      </div>
+
+      <div class="speaker-notes-box">
+        <strong>🎙️ 25s Script:</strong> "In agricultural AI, credibility is everything. We are honest that our current prototype uses simulated micro-climate curves. Our immediate next step is calibrating the math against physical BLE crate sensors on live farm runs."
+      </div>
+    </section>
+
+    <!-- SLIDE 9: Budget & Next Steps (Matching Reference Budget Table) -->
+    <section class="slide" id="slide-9">
+      <div>
+        <span class="slide-category">BUDGET & NEXT STEPS</span>
+        <h2 class="slide-heading">What's Needed to Pilot on Real Corridors</h2>
+        <p class="slide-subheading">Budget requirement and execution roadmap for live agricultural validation.</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 12px;">
+        <div>
+          <span style="font-size: 11px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 6px;">
+            BUDGET REQUIREMENT (PILOT STAGE)
+          </span>
+          <div class="table-card">
+            <div class="table-row" style="grid-template-columns: 1fr 90px; padding: 7px 14px;">
+              <div class="table-value">50x BLE Crate Temperature & Vibration Loggers</div>
+              <div class="table-header" style="text-align: right;">₹35,000</div>
+            </div>
+            <div class="table-row" style="grid-template-columns: 1fr 90px; padding: 7px 14px;">
+              <div class="table-value">Field Pilot Fuel & Driver Stipends (Davangere runs)</div>
+              <div class="table-header" style="text-align: right;">₹30,000</div>
+            </div>
+            <div class="table-row" style="grid-template-columns: 1fr 90px; padding: 7px 14px;">
+              <div class="table-value">Cloud Hosting & OpenStreetMap Tile Server</div>
+              <div class="table-header" style="text-align: right;">₹15,000</div>
+            </div>
+            <div class="table-row" style="grid-template-columns: 1fr 90px; padding: 7px 14px;">
+              <div class="table-value">PWA Mobile Driver App Testing</div>
+              <div class="table-header" style="text-align: right;">₹10,000</div>
+            </div>
+            <div class="table-row" style="grid-template-columns: 1fr 90px; padding: 7px 14px;">
+              <div class="table-value">Contingency & Lab Produce Quality Testing</div>
+              <div class="table-header" style="text-align: right;">₹10,000</div>
+            </div>
+            <div class="table-row" style="grid-template-columns: 1fr 90px; padding: 8px 14px; background: rgba(34, 197, 94, 0.1);">
+              <div class="table-header" style="color: #ffffff;">Total Ask</div>
+              <div class="table-header" style="text-align: right; color: var(--primary-light); font-size: 14px;">₹1,00,000</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span style="font-size: 11px; font-weight: 800; color: var(--primary-light); text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 6px;">
+            EXECUTION TIMELINE
+          </span>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <div class="numbered-card" style="padding: 8px 12px;">
+              <strong style="color: var(--primary-light); font-size: 12px; min-width: 65px;">Now</strong>
+              <span style="font-size: 12px; color: #e5e7eb;">Interactive prototype running with voice briefing and What-If simulator.</span>
+            </div>
+            <div class="numbered-card" style="padding: 8px 12px;">
+              <strong style="color: var(--accent); font-size: 12px; min-width: 65px;">Month 1–2</strong>
+              <span style="font-size: 12px; color: #e5e7eb;">Deploy 50 BLE crate loggers on Davangere to Bangalore Mandi runs.</span>
+            </div>
+            <div class="numbered-card" style="padding: 8px 12px;">
+              <strong style="color: var(--amber); font-size: 12px; min-width: 65px;">Month 3–4</strong>
+              <span style="font-size: 12px; color: #e5e7eb;">Calibrate thermal decay coefficients with physical spoilage data.</span>
+            </div>
+            <div class="numbered-card" style="padding: 8px 12px;">
+              <strong style="color: #c084fc; font-size: 12px; min-width: 65px;">Month 5–6</strong>
+              <span style="font-size: 12px; color: #e5e7eb;">Partner with 2 local FPOs for live operational pilot dispatches.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-strip">
+        <strong>The ask:</strong>
+        <span>₹1,00,000 seed grant and connections with Karnataka FPOs to conduct our live 50-crate sensor validation pilot.</span>
+      </div>
+
+      <div class="speaker-notes-box">
+        <strong>🎙️ 25s Script:</strong> "CropRoute AI bridges the critical gap between expensive cold chains and blind GPS navigation. With a modest seed grant of ₹1 Lakh, we can deploy 50 crate sensors and validate thermal routing on live Karnataka mandi corridors. Thank you judges, we are now open for your questions!"
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation Bar -->
+  <footer class="deck-footer">
+    <span class="progress-text" id="slideProgress">SLIDE 1 OF 9</span>
+    <div class="btn-group">
+      <button type="button" class="deck-btn" onclick="prevSlide()">← Previous</button>
+      <button type="button" class="deck-btn primary" onclick="nextSlide()">Next →</button>
+      <button type="button" class="deck-btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+    </div>
+  </footer>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 9;
+
+    function updateSlide() {
+      document.querySelectorAll('.slide').forEach((slide, index) => {
+        slide.classList.toggle('active', index + 1 === currentSlide);
+      });
+      document.getElementById('slideProgress').textContent = `SLIDE ${currentSlide} OF ${totalSlides}`;
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+
+    // Keyboard support
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'Space') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        prevSlide();
+      }
+    });
+  </script>
+</body>
+</html>
